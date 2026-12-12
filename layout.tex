@@ -1,0 +1,71 @@
+% 字体、版面及可复用组件。正文请写在 chapters/ 中。
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern,CJKutf8}
+\else
+  \usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\fi
+\usepackage[left=24mm,right=24mm,top=26mm,bottom=25mm,headheight=16pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,tabularx,fancyhdr,tikz,titlesec}
+\definecolor{ink}{HTML}{213830}
+\definecolor{pine}{HTML}{215747}
+\definecolor{rust}{HTML}{A34B32}
+\definecolor{mist}{HTML}{EEF3EF}
+\definecolor{muted}{HTML}{526962}
+\definecolor{line}{HTML}{C6D6CE}
+\definecolor{sand}{HTML}{F8F5EE}
+\usepackage[unicode,colorlinks,linkcolor=pine,urlcolor=pine,citecolor=rust,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\newif\ifDraft
+\AtBeginDocument{\hypersetup{pdftitle={\ProjectName{}商业计划书},pdfauthor={\TeamName}}}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\linespread{1.23}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrule}{\color{line}\hrule height .55pt}
+\fancyhead[L]{\sffamily\small\color{pine}\bfseries \ProjectName\quad\mdseries \EnglishName}
+\fancyhead[R]{\sffamily\small\color{muted}商业计划书}
+\fancyfoot[L]{\small\color{muted}\TeamName}
+\fancyfoot[R]{\sffamily\color{pine}\bfseries \thepage}
+\titleformat{\section}{\sffamily\bfseries\color{pine}\fontsize{21}{29}\selectfont}
+  {\color{rust}\ifnum\value{section}<10 0\fi\thesection}{.8em}{}[{\color{line}\titlerule[.7pt]}]
+\titleformat{\subsection}{\sffamily\bfseries\color{pine}\fontsize{14}{20}\selectfont}
+  {\thesubsection}{.75em}{}
+\titlespacing*{\section}{0pt}{0pt}{13pt}
+\titlespacing*{\subsection}{0pt}{15pt}{5pt}
+% 取消下面的 \clearpage 即可改为连续排版。
+\newcommand{\PlanSection}[1]{\clearpage\section{#1}}
+\newcommand{\Hint}[1]{\ifDraft\par\noindent{\small\color{muted}#1\par}\fi}
+\newcommand{\Blank}{\ifDraft\leavevmode{\color{muted}\footnotesize 待填}\fi}
+\newcommand{\Brief}[1]{\ifDraft\par\noindent\begingroup
+  \setlength{\fboxsep}{10pt}\colorbox{sand}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}
+  {{\bfseries\color{rust}写作提示}\quad #1}}\par\endgroup\fi}
+% 表格：Y 为自动列宽，L{3cm} 为指定列宽。表头用 \Head{文字}。
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\StartTable}{\par\addvspace{5pt}\begingroup\small
+  \setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.54}
+  \arrayrulecolor{line}\rowcolors{2}{mist}{white}\noindent\ignorespaces}
+\newcommand{\EndTable}{\unskip\endgroup\par}
+\newcommand{\Head}[1]{\leavevmode{\color{white}\sffamily\bfseries #1}}
+% 图片：文件存在时显示并自动编号，否则仅在草稿模式显示预留位置。
+\newcommand{\PlanFigure}[3]{%
+  \IfFileExists{#1}{\begin{figure}[htbp]\centering
+    \includegraphics[width=.88\linewidth,height=.30\textheight,keepaspectratio]{#1}
+    \caption{#2}\label{fig:#3}\end{figure}}{%
+    \ifDraft\par\addvspace{6pt}\noindent
+    \begingroup\setlength{\fboxsep}{0pt}\colorbox{mist}{%
+      \parbox[c][31mm][c]{\linewidth}{\centering
+      {\sffamily\bfseries\color{pine}#2\par}
+      {\small\color{muted}上传图片至 \texttt{\detokenize{#1}}\par}}}
+    \endgroup\par\fi}}
+% 模板按建议页数分配写作空间，定稿后按实际内容自动流排。
+\newcommand{\DraftPage}[1]{\ifDraft\clearpage\noindent{\large\sffamily\bfseries\color{rust}#1\par}\fi}
+\newcommand{\Owner}[2]{\ifDraft\noindent{\small\color{muted}#1\hfill 建议篇幅\quad #2\par}\fi}

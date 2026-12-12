@@ -1,0 +1,43 @@
+% 封面为可缩放的矢量线稿，无需外部图片或额外字体。
+\thispagestyle{empty}
+\pdfbookmark[0]{商业计划书}{cover}
+\noindent\begin{tikzpicture}[remember picture,overlay]
+  \fill[sand] (current page.south west) rectangle (current page.north east);
+  \fill[rust] ([xshift=24mm]current page.north west) rectangle ++(9mm,-15mm);
+\end{tikzpicture}\par
+\begingroup\setlength{\parindent}{0pt}
+{\sffamily\bfseries\color{pine}\MakeUppercase{\EnglishName}\hfill BUSINESS PLAN\par}
+\vspace{20mm}
+{\fontsize{43}{55}\selectfont\bfseries\color{ink}\ProjectName\par}
+\vspace{4mm}
+{\fontsize{23}{31}\selectfont\color{pine}商\hspace{.38em}业\hspace{.38em}计\hspace{.38em}划\hspace{.38em}书\par}
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1.16cm,y=1.16cm,line join=round,line cap=round]
+  \fill[white] (0,0) circle (3.65);
+  \draw[line,line width=.65pt] (0,0) circle (3.65);
+  \fill[mist] (0,-2.75) ellipse (3.3 and .13);
+  \draw[pine,line width=1.4pt] (-5.12,.12)--(-2.6,.12) (-5.12,.49)--(-2.6,.49);
+  \draw[pine,line width=1.4pt] (-5.12,.49) arc (90:270:.185);
+  \draw[pine,fill=white,line width=1.7pt] (-4,-1)
+    .. controls (-4,.04) and (-2.63,2.46) .. (0,2.46)
+    .. controls (2.63,2.46) and (4,.04) .. (4,-1)
+    .. controls (4,-2.2) and (2.95,-2.72) .. (1.75,-2.72)
+    -- (-1.75,-2.72) .. controls (-2.95,-2.72) and (-4,-2.2) .. cycle;
+  \draw[pine,line width=.85pt] (-4,-1) .. controls (-3.65,-1.93) and (3.65,-1.93) .. (4,-1);
+  \draw[pine,line width=3pt] (-1.15,-1.69)--(1.15,-1.69);
+  \draw[pine,rounded corners=5pt,line width=1pt,fill=mist] (-1.55,-.74) rectangle (1.55,1.03);
+  \foreach \r in {.29,.51,.73}{
+    \draw[rust,line width=1.1pt] (0,1.70) ++(35:{\r} and {\r*.54}) arc (35:-35:{\r} and {\r*.54});
+    \draw[rust,line width=1.1pt] (0,1.70) ++(145:{\r} and {\r*.54}) arc (145:215:{\r} and {\r*.54});}
+  \draw[pine,line width=1.4pt,fill=sand] (2.97,.12)--(4.67,.12)--(4.67,.49)--(2.97,.49) .. controls (2.8,.46) and (2.8,.15) .. cycle;
+  \draw[pine,line width=1.55pt,fill=white] (4.82,.3) circle (.88);
+  \fill[rust] (0,.145) circle (.12);
+\end{tikzpicture}
+\end{center}
+\vfill
+{\color{pine}\rule{\linewidth}{.7pt}\par}
+{\large\bfseries\TeamName\hfill\mdseries\PlanDate\par}
+\ifDraft{\small\color{rust}讨论稿\par}\fi
+\ifx\Confidentiality\empty\else{\small\color{muted}\Confidentiality\par}\fi
+\endgroup

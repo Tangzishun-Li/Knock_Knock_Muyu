@@ -1,14 +1,45 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
+% !TeX program = xelatex
+% 《敲敲木鱼》商业计划书 | 推荐 XeLaTeX，兼容 pdfLaTeX
+\documentclass[a4paper,11pt]{article}
+\input{layout}
 
-\title{《敲敲木鱼》商业计划书}
-\author{Li}
-\date{December 2026}
+% ===== 共用设置。仅需在这里改项目名、团队和日期 =====
+\newcommand{\ProjectName}{敲敲木鱼}
+\newcommand{\EnglishName}{Knock Knock Muyu}
+\newcommand{\TeamName}{\ProjectName{}项目组}
+\newcommand{\PlanDate}{2026 年 12 月}
+\newcommand{\Confidentiality}{} % 需要保密声明时，在大括号内填写获确认的声明。
+\Drafttrue % 定稿改为 \Draftfalse，隐藏分工、写作提示、待填标记和空图框。
 
 \begin{document}
+\ifPDFTeX\begin{CJK*}{UTF8}{gbsn}\fi
+\color{ink}
+\input{cover}
+\clearpage
+\pagenumbering{Roman}
+\pdfbookmark[0]{目录}{contents}
+\tableofcontents
+\ifDraft
+\vfill
+\Brief{分工详见 README.md。动笔前先统一产品定位与 MVP 范围、价格与 BOM、全组数据口径。各组在对应章节填写正文，项目摘要最后整合。}
+\fi
 
-\maketitle
+\clearpage
+\pagenumbering{arabic}
+% ===== 章名、分工与建议篇幅见各章第一行。第 9 章另含 09-costs.tex。 =====
+\input{chapters/01-summary} % 项目摘要
+\input{chapters/02-overview} % 项目与公司概述
+\input{chapters/03-industry} % 行业背景与市场机会
+\input{chapters/04-users} % 目标市场与用户
+\input{chapters/05-product} % 产品与服务方案
+\input{chapters/06-competition} % 竞争分析
+\input{chapters/07-model} % 商业模式
+\input{chapters/08-marketing} % 市场营销策略
+\input{chapters/09-operations} % 生产、供给与运营计划
+\input{chapters/10-team} % 团队与组织
+\input{chapters/11-finance} % 财务规划
+\input{chapters/12-risks} % 风险、里程碑与发展规划
+\input{chapters/13-appendix} % 附录
 
-\section{Introduction}
-
+\ifPDFTeX\clearpage\end{CJK*}\fi
 \end{document}
