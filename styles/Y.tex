@@ -37,7 +37,6 @@
   \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{%
   \parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
 \renewcommand{\Brief}[1]{\ifDraft\PaperNote{\Calligraphy\color{main}#1}\fi}
-\renewcommand{\Owner}[2]{\ifDraft\par\noindent{\small\color{secondary}#1\hfill 建议篇幅\quad #2\par}\fi}
 \renewcommand{\DraftPage}[1]{\ifDraft\clearpage
   \noindent{\sffamily\bfseries\large\color{main}\ifnum\value{section}<10 0\fi\thesection\enspace / \enspace #1\par}\fi}
 \newcommand{\WriteLine}[2]{\par\noindent{\color{accent}\bfseries #1}\enspace{\color{ruleink}\textbar}\enspace #2\par}
@@ -49,7 +48,6 @@
 \renewcommand{\TableAfter}{0pt}
 \renewcommand{\TableSpacing}{\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.38}}
 \renewcommand{\CellStyle}{\leavevmode\color{secondary}}
-\renewcommand{\TocNote}{第 1、2 章合写，第 11、13、14 章全组协作，共 10 份写作任务。第 6 章可分两人执笔。}
 % 表头设置只作用于模板内的表格。
 \newcommand{\PaperHeading}[1]{\leavevmode{\color{accent}\bfseries #1}}
 \AtBeginEnvironment{PlanTable}{%

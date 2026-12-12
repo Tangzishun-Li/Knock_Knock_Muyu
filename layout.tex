@@ -8,7 +8,7 @@
 \fi
 \usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,footskip=12mm]{geometry}
 \usepackage{graphicx,booktabs,tabularx,titlesec,etoolbox,needspace,indentfirst}
-\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=2]{hyperref}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksdepth=1]{hyperref}
 \newif\ifDraft
 \renewcommand{\contentsname}{目录}
 \renewcommand{\figurename}{图}
@@ -19,7 +19,7 @@
 \pagestyle{plain}
 \newcommand{\ChapCN}{\ifcase\value{section}\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\or 十三\or 十四\else\thesection\fi}
 \newcommand{\PlanSection}[1]{\clearpage\section{#1}}
-\newcommand{\Owner}[2]{}
+
 \newcommand{\Brief}[1]{}
 \newcommand{\DraftPage}[1]{}
 \newcommand{\GuideFigure}[2]{}
@@ -29,7 +29,7 @@
 \newcommand{\TableAfter}{4pt}
 \newcommand{\CellStyle}{}
 \newcommand{\GuideTable}[1]{#1}
-\newcommand{\TocNote}{}
+
 \input{styles/\PlanStyle}
 % 产品设计的技术细目，仅在正文内展开。
 \titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{.65em}{}

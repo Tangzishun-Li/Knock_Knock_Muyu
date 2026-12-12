@@ -15,41 +15,28 @@
 \newcommand{\Confidentiality}{} % 需要保密声明时，在大括号内填写获确认的声明。
 \Drafttrue % 填完后改为 \Draftfalse，隐藏所有未替换的示例和提示。
 
+\input{contents}
 \begin{document}
 \ifPDFTeX\begin{CJK*}{UTF8}{gbsn}\fi
 \input{cover}
 \pagenumbering{Roman}
 \pdfbookmark[0]{目录}{contents}
-\begin{center}
-  {\large\bfseries 《\ProjectName》商业计划书\par}
-  \ifx\TeamName\empty\else{\small\TeamName\quad\PlanDate\par}\fi
-\end{center}
-\begingroup
-\ifdefstring{\PlanStyle}{C}{\linespread{1.16}\selectfont}{}%
-\tableofcontents
-\endgroup
+\PlanContents
 \ifx\Confidentiality\empty\else\par\noindent\Confidentiality\par\fi
-\ifDraft\vfill\noindent{\small\TocNote\par}\fi
 
 \clearpage
 \pagenumbering{arabic}
-% 第 1、2 章合为一份写作任务。第 5、6 章在总目录展开二级标题。
-\input{chapters/01-summary} % 项目摘要
-\input{chapters/02-overview} % 项目与公司概述
-\input{chapters/03-industry} % 行业背景与市场机会
-\input{chapters/04-users} % 目标市场与用户
-\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
-\input{chapters/05-product-ops} % 产品运维，产品组
-\input{chapters/06-design} % 产品设计，分为 06-hardware.tex 和 06-app.tex
-\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
-\input{chapters/07-competition} % 竞争分析
-\input{chapters/08-model} % 商业模式
-\input{chapters/09-marketing} % 市场营销策略
-\input{chapters/10-operations} % 生产、供给与运营计划，另含 10-costs.tex
-\input{chapters/11-team} % 团队与组织
-\input{chapters/12-finance} % 财务规划
-\input{chapters/13-risks} % 风险、里程碑与发展规划
-\input{chapters/14-appendix} % 附录
-
+\input{chapters/01-intro}
+\input{chapters/02-research}
+\input{chapters/03-market}
+\input{chapters/04-product-ops}
+\input{chapters/05-design}
+\input{chapters/06-model}
+\input{chapters/07-marketing}
+\input{chapters/08-delivery}
+\input{chapters/09-finance}
+\input{chapters/10-risks}
+\input{chapters/11-team}
+\input{chapters/12-appendix}
 \ifPDFTeX\clearpage\end{CJK*}\fi
 \end{document}
