@@ -25,6 +25,12 @@
 \Member{}{} % 10
 
 \newcommand{\CoverColor}[1]{\ifdefstring{\PlanStyle}{Y}{\color{#1}}{}}
+\ifdefstring{\PlanStyle}{Y}{%
+  \colorlet{markInk}{accent}\colorlet{markTint}{pale}\colorlet{markPaper}{papercolor}%
+}{%
+  \colorlet{markInk}{black!85}\colorlet{markTint}{black!6}\colorlet{markPaper}{white}%
+}
+\newcommand{\CoverRule}{\vbox{\hrule width 59mm height 1.1pt\vspace{1mm}\hrule width 59mm height .35pt}}
 \newcommand{\FitText}[2]{%
   \begingroup\setbox0=\hbox{#2}%
   \ifdim\wd0>#1\resizebox{#1}{!}{\box0}\else\box0\fi\endgroup}
@@ -59,7 +65,8 @@
 {\CoverColor{accent}\fontsize{11}{14}\selectfont
  \MakeUppercase{\EnglishName}\hfill BUSINESS PLAN\par}
 \vspace{2mm}
-{\CoverColor{ruleink}\hrule height 1.1pt\vspace{1mm}\hrule height .35pt}
+{\CoverColor{ruleink}\nointerlineskip
+ \hbox to \linewidth{\CoverRule\hfil\raisebox{.78mm}[0pt][0pt]{\MuyuMark}\hfil\CoverRule}}
 \end{minipage}\par
 \vspace{25mm}
 {\CoverColor{main}\fontsize{30}{38}\selectfont\bfseries\ProjectName\par}
