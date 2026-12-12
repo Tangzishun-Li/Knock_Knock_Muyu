@@ -17,7 +17,7 @@
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \pagestyle{plain}
-\newcommand{\ChapCN}{\ifcase\value{section}\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\or 十三\else\thesection\fi}
+\newcommand{\ChapCN}{\ifcase\value{section}\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\or 十一\or 十二\or 十三\or 十四\else\thesection\fi}
 \newcommand{\PlanSection}[1]{\clearpage\section{#1}}
 \newcommand{\Owner}[2]{}
 \newcommand{\Brief}[1]{}
@@ -31,6 +31,9 @@
 \newcommand{\GuideTable}[1]{#1}
 \newcommand{\TocNote}{}
 \input{styles/\PlanStyle}
+% 产品设计的技术细目，仅在正文内展开。
+\titleformat{\subsubsection}{\bfseries\normalsize}{\thesubsubsection}{.65em}{}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
 \AtBeginDocument{\hypersetup{pdftitle={\ProjectName{}商业计划书},pdfauthor={\TeamName}}}
 % 段落任务、辅助材料类型、参考依据、示范文字、自己的正文。
 % 只在最后一对 {} 内填自己的段落，填好后任何版式都优先显示正文。
