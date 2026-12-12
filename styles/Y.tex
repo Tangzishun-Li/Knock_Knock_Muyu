@@ -33,7 +33,7 @@
   {\color{accent}\thesubsection\enspace\textbar}{.6em}{}
 \titlespacing*{\section}{0pt}{0pt}{10pt}
 \titlespacing*{\subsection}{0pt}{13pt}{5pt}
-\newcommand{\PaperNote}[1]{\par\addvspace{6pt}\noindent
+\newcommand{\PaperNote}[1]{\par\addvspace{5pt}\noindent
   \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{%
   \parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
 \renewcommand{\Brief}[1]{\ifDraft\PaperNote{\Calligraphy\color{main}#1}\fi}
@@ -42,7 +42,13 @@
   \noindent{\sffamily\bfseries\large\color{main}\ifnum\value{section}<10 0\fi\thesection\enspace / \enspace #1\par}\fi}
 \newcommand{\WriteLine}[2]{\par\noindent{\color{accent}\bfseries #1}\enspace{\color{ruleink}\textbar}\enspace #2\par}
 \newcommand{\DraftText}[4]{\WriteLine{写法}{#1}{\color{secondary}\WriteLine{#2}{#3}}}
-\renewcommand{\GuideFigure}[2]{\PaperNote{\small{\sffamily\bfseries\color{accent}配图\enspace #1}\par\vspace{3pt}#2}}
+\renewcommand{\GuidePicture}[3]{\par\addvspace{6pt}%
+  \PaperNote{\small{\sffamily\bfseries\color{accent}配图\enspace #2}%
+  \hfill{\footnotesize\ttfamily\detokenize{#1}}\par\vspace{3pt}#3}}
+\renewcommand{\TableBefore}{6pt}
+\renewcommand{\TableAfter}{0pt}
+\renewcommand{\TableSpacing}{\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.38}}
+\renewcommand{\CellStyle}{\leavevmode\color{secondary}}
 \renewcommand{\TocNote}{本稿按章节列出写法、例句和所需材料。表内文字仅作填写指引，分工见各章源文件。}
 % 表头设置只作用于模板内的表格。
 \newcommand{\PaperHeading}[1]{\leavevmode{\color{accent}\bfseries #1}}

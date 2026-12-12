@@ -23,6 +23,11 @@
 \newcommand{\Brief}[1]{}
 \newcommand{\DraftPage}[1]{}
 \newcommand{\GuideFigure}[2]{}
+\newcommand{\GuidePicture}[3]{\GuideFigure{#2}{#3}}
+\newcommand{\TableSpacing}{\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.32}}
+\newcommand{\TableBefore}{5pt}
+\newcommand{\TableAfter}{4pt}
+\newcommand{\CellStyle}{}
 \newcommand{\GuideTable}[1]{#1}
 \newcommand{\TocNote}{}
 \input{styles/\PlanStyle}
@@ -33,11 +38,11 @@
   \ifDraft\DraftText{#1}{#2}{#3}{#4}\fi
 }{#5\par}}
 % 表格示范。完成后将 ExampleTable 改成 PlanTable（首尾都改），即可在定稿保留。
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Y}{>{\CellStyle\raggedright\arraybackslash}X}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newenvironment{PlanTable}{\par\addvspace{5pt}\begingroup\small
-  \setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.32}\noindent\ignorespaces}
-  {\unskip\endgroup\par\addvspace{4pt}}
+\newenvironment{PlanTable}{\par\addvspace{\TableBefore}\begingroup\small
+  \TableSpacing\noindent\ignorespaces}
+  {\unskip\endgroup\par\addvspace{\TableAfter}}
 \NewDocumentEnvironment{ExampleTable}{+b}{%
   \ifDraft\GuideTable{\begin{PlanTable}#1\end{PlanTable}}\fi}{}
 % 无图片时只提供配图说明，不留大块空位。
@@ -45,4 +50,4 @@
   \IfFileExists{#1}{\begin{figure}[htbp]\centering
     \includegraphics[width=.90\linewidth,height=.28\textheight,keepaspectratio]{#1}
     \caption{#2}\label{fig:#3}\end{figure}}{%
-    \ifDraft\GuideFigure{#2}{#4}\fi}}
+    \ifDraft\GuidePicture{#1}{#2}{#4}\fi}}
