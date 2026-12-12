@@ -1,6 +1,8 @@
 % !TeX program = xelatex
 % 《敲敲木鱼》商业计划书 | 推荐 XeLaTeX，兼容 pdfLaTeX
 \documentclass[a4paper,11pt]{article}
+% 任选 A 标准分章、B 精简提纲、C 正文样稿。三版共用同一份正文。
+\providecommand{\PlanStyle}{A}
 \input{layout}
 
 % ===== 共用设置。仅需在这里改项目名、团队和日期 =====
@@ -9,24 +11,23 @@
 \newcommand{\TeamName}{\ProjectName{}项目组}
 \newcommand{\PlanDate}{2026 年 12 月}
 \newcommand{\Confidentiality}{} % 需要保密声明时，在大括号内填写获确认的声明。
-\Drafttrue % 定稿改为 \Draftfalse，隐藏分工、写作提示、待填标记和空图框。
+\Drafttrue % 填完后改为 \Draftfalse，隐藏所有未替换的示例和提示。
 
 \begin{document}
 \ifPDFTeX\begin{CJK*}{UTF8}{gbsn}\fi
-\color{ink}
-\input{cover}
-\clearpage
 \pagenumbering{Roman}
 \pdfbookmark[0]{目录}{contents}
+\begin{center}
+  {\large\bfseries 《\ProjectName》商业计划书\par}
+  \ifx\TeamName\empty\else{\small\TeamName\quad\PlanDate\par}\fi
+\end{center}
 \tableofcontents
-\ifDraft
-\vfill
-\Brief{分工详见 README.md。动笔前先统一产品定位与 MVP 范围、价格与 BOM、全组数据口径。各组在对应章节填写正文，项目摘要最后整合。}
-\fi
+\ifx\Confidentiality\empty\else\par\noindent\Confidentiality\par\fi
+\ifDraft\vfill\noindent{\small\TocNote\par}\fi
 
 \clearpage
 \pagenumbering{arabic}
-% ===== 章名、分工与建议篇幅见各章第一行。第 9 章另含 09-costs.tex。 =====
+% ===== 章名、分工与建议篇幅见各章开头。第 9 章另含 09-costs.tex。 =====
 \input{chapters/01-summary} % 项目摘要
 \input{chapters/02-overview} % 项目与公司概述
 \input{chapters/03-industry} % 行业背景与市场机会
