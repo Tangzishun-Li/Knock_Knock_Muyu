@@ -1,0 +1,41 @@
+% 单页封面。项目名称沿用 main.tex 中的 \ProjectName。
+% 在下方依次填写 \Member{姓名}{学号}。留空时保留横线，学号按文字处理。
+\pagenumbering{alph}
+\thispagestyle{empty}
+\pdfbookmark[0]{封面}{cover}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\centering
+% 米黄色版沿用正文色，其他版式使用黑白。
+\newcommand{\CoverColor}[1]{\ifdefstring{\PlanStyle}{Y}{\color{#1}}{}}
+\newcommand{\Member}[2]{%
+  \makebox[55mm][c]{\strut #1}\hspace{11mm}\makebox[55mm][c]{\strut #2}\par
+  \nointerlineskip\vspace{1.3mm}%
+  {\CoverColor{ruleink!55!papercolor}\rule{55mm}{.35pt}\hspace{11mm}\rule{55mm}{.35pt}\par}%
+  \vspace{4.4mm}}
+\vspace*{9mm}
+{\CoverColor{main}\fontsize{36}{45}\selectfont\bfseries \ProjectName\par}
+\vspace{6mm}
+{\CoverColor{accent}\fontsize{21}{28}\selectfont
+ 商\hspace{.35em}业\hspace{.35em}计\hspace{.35em}划\hspace{.35em}书\par}
+\vspace{25mm}
+{\CoverColor{ruleink}\rule{121mm}{.65pt}\par}
+\vspace{3mm}
+{\CoverColor{main}\large\bfseries
+ \makebox[55mm][c]{组员姓名}\hspace{11mm}\makebox[55mm][c]{学号}\par}
+\vspace{6mm}
+\large
+\Member{}{} % 01
+\Member{}{} % 02
+\Member{}{} % 03
+\Member{}{} % 04
+\Member{}{} % 05
+\Member{}{} % 06
+\Member{}{} % 07
+\Member{}{} % 08
+\Member{}{} % 09
+\Member{}{} % 10
+\par
+\endgroup
+\clearpage

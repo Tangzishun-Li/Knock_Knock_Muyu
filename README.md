@@ -1,8 +1,12 @@
 # 《敲敲木鱼》中文商业计划书模板
 
-默认使用米黄纸底、朱红章号的「朱印书笺」版。无封面，第一页为目录。主文件是 main.tex，使用 XeLaTeX 编译以还原样张中的字形和行距。项目提供 latexmkrc，本地可用 `latexmk main.tex`。单独运行 pdfLaTeX 时会使用备用字体。
+默认使用米黄纸底、朱红章号的「朱印书笺」版。第一页为封面，第二页为目录，正文另从第 1 页起算。主文件是 main.tex，使用 XeLaTeX 编译以还原样张中的字形和行距。项目提供 latexmkrc，本地可用 `latexmk main.tex`。单独运行 pdfLaTeX 时会使用备用字体。
 
-[查看米黄色版 PDF](preview/Knock_Knock_Muyu.pdf#page=8) · 第 5 章首页为正文第 7 页，含目录时是 PDF 第 8 页。预览为本次提交的静态样张。
+[查看米黄色版 PDF](preview/Knock_Knock_Muyu.pdf#page=9) · 第 5 章首页为正文第 7 页，含封面和目录时是 PDF 第 9 页。预览为本次提交的静态样张。
+
+## 填写封面
+
+项目名称沿用 main.tex 的 `\ProjectName`。在 [cover.tex](cover.tex) 的 10 行 `\Member{}{}` 中，第一对括号填写组员姓名，第二对填写学号。留空时显示填写横线。公开仓库的模板和预览保留空栏，含真实学号的版本请在非公开副本中填写。
 
 ## 切换阅读方式
 
