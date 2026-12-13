@@ -1,0 +1,28 @@
+% 目录只显示章名和页码。标题与页码均保留跳转。
+\setcounter{tocdepth}{1}
+\hypersetup{linktoc=all,bookmarksdepth=1}
+\makeatletter
+\ifdefstring{\PlanStyle}{Y}{%
+  \renewcommand*\l@section[2]{%
+    \par\noindent
+    \begingroup
+      \setlength{\parskip}{0pt}%
+      \def\numberline##1{\makebox[14mm][l]{\color{accent}\bfseries\ifnum##1<10 0\fi##1}}%
+      \hbox to \linewidth{\rule[-5.5mm]{0pt}{16mm}%
+        {\color{main}\fontsize{13.4}{18}\selectfont\bfseries #1}%
+        \hfil{\color{secondary}\fontsize{12}{16}\selectfont #2}}\par
+      \nointerlineskip{\color{ruleink!35!papercolor}\hrule height .36pt}%
+    \endgroup}}
+  {}%
+\makeatother
+\newcommand{\PlanContents}{%
+  \begingroup
+  \setlength{\parskip}{0pt}%
+  \ifdefstring{\PlanStyle}{Y}{%
+    \renewcommand{\contentsname}{目\hspace{.25em}录\hfill{\normalfont\small\color{secondary}页码}}%
+    \titlespacing*{\section}{0pt}{0pt}{4mm}%
+  }{%
+    \begin{center}{\large\bfseries 《\ProjectName》商业计划书\par}\end{center}%
+  }%
+  \tableofcontents
+  \endgroup}

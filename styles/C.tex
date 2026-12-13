@@ -1,0 +1,11 @@
+% C 正文样稿。只显示示范段落，写作提示保留在源文件内。
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.36}
+\titleformat{\section}{\bfseries\fontsize{17}{23}\selectfont}{\ChapCN、}{0pt}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{17}\selectfont}{\thesubsection}{.8em}{}
+\titlespacing{\section}{0pt}{21pt}{7pt}
+\titlespacing{\subsection}{0pt}{12pt}{3pt}
+\renewcommand{\PlanSection}[1]{\Needspace{11\baselineskip}\section{#1}}
+\renewcommand{\GuideTable}[1]{}
+\newcommand{\DraftText}[4]{#4\par}

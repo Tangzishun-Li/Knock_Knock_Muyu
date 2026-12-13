@@ -1,0 +1,57 @@
+% Y 朱印书笺。沿用原四版对照中的 C 版。
+\usepackage[table]{xcolor}
+\usepackage{fancyhdr}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=18pt,headsep=9mm,footskip=13mm}
+\ifPDFTeX
+  \newcommand{\Calligraphy}{\rmfamily}
+\else
+  \newcommand{\Calligraphy}{\kaishu}
+\fi
+\pagestyle{fancy}\fancyhf{}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{3pt}
+\ifPDFTeX\linespread{1.17}\setlength{\parskip}{2pt}\else\linespread{1.21}\fi
+\definecolor{ink}{HTML}{30261F}
+\definecolor{main}{HTML}{482B21}
+\definecolor{accent}{HTML}{9F311E}
+\definecolor{secondary}{HTML}{533D30}
+\definecolor{ruleink}{HTML}{AB674D}
+\definecolor{pale}{HTML}{F7EBDD}
+\definecolor{papercolor}{HTML}{FFFCF6}
+\pagecolor{papercolor}
+\newcommand{\Seal}[1]{\begingroup\setlength{\fboxsep}{4pt}\colorbox{accent}{\color{white}\bfseries #1}\endgroup}
+\fancyhead[L]{\color{accent}\small\bfseries\ProjectName}
+\fancyhead[R]{\color{main}\small 商\enspace 业\enspace 计\enspace 划\enspace 书}
+\renewcommand{\headrule}{\color{ruleink}\hrule height .8pt\vskip2pt\hrule height .25pt}
+\fancyfoot[C]{\color{accent}\small\thepage}
+\fancyfoot[R]{\small\color{secondary}\Calligraphy\PlanDate}
+\AtBeginDocument{\color{ink}}
+\titleformat{\section}[block]{\color{main}\bfseries\fontsize{22}{29}\selectfont}
+  {\raisebox{1pt}{\large\Seal{\ChapCN}}}{.8em}{}
+\titleformat{name=\section,numberless}{\color{main}\bfseries\fontsize{21}{27}\selectfont}{}{0pt}{}
+\titleformat{\subsection}{\bfseries\color{main}\fontsize{13}{17}\selectfont}
+  {\color{accent}\thesubsection\enspace\textbar}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titlespacing*{\subsection}{0pt}{13pt}{5pt}
+\newcommand{\PaperNote}[1]{\par\addvspace{5pt}\noindent
+  \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\renewcommand{\Brief}[1]{\ifDraft\PaperNote{\Calligraphy\color{main}#1}\fi}
+\renewcommand{\DraftPage}[1]{\ifDraft\clearpage
+  \noindent{\sffamily\bfseries\large\color{main}\ifnum\value{section}<10 0\fi\thesection\enspace / \enspace #1\par}\fi}
+\newcommand{\WriteLine}[2]{\par\noindent{\color{accent}\bfseries #1}\enspace{\color{ruleink}\textbar}\enspace #2\par}
+\newcommand{\DraftText}[4]{\WriteLine{写法}{#1}{\color{secondary}\WriteLine{#2}{#3}}}
+\renewcommand{\GuidePicture}[3]{\par\addvspace{6pt}%
+  \PaperNote{\small{\sffamily\bfseries\color{accent}配图\enspace #2}%
+  \hfill{\footnotesize\ttfamily\detokenize{#1}}\par\vspace{3pt}#3}}
+\renewcommand{\TableBefore}{6pt}
+\renewcommand{\TableAfter}{0pt}
+\renewcommand{\TableSpacing}{\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.38}}
+\renewcommand{\CellStyle}{\leavevmode\color{secondary}}
+% 表头设置只作用于模板内的表格。
+\newcommand{\PaperHeading}[1]{\leavevmode{\color{accent}\bfseries #1}}
+\AtBeginEnvironment{PlanTable}{%
+  \arrayrulecolor{ruleink}%
+  \let\OriginalTopRule\toprule
+  \renewcommand{\toprule}{\OriginalTopRule[.8pt]\rowcolor{pale}}%
+  \let\textbf\PaperHeading}

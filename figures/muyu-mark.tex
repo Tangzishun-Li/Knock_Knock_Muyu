@@ -1,0 +1,45 @@
+% 封面专用矢量线稿。轮廓、横置木槌、出纸口与敲击标记对应产品的斜前视图。
+\newcommand{\MuyuMark}{%
+\begin{tikzpicture}[x=.0255mm,y=-.0255mm,baseline=(current bounding box.center),
+  line join=round,line cap=round,draw=markInk,line width=.93pt]
+  % 露出的木柄及底脚
+  \path[draw,fill=markTint] (378,350)--(262,329)
+    .. controls (232,324) and (222,379) .. (253,386) -- (360,408)--cycle;
+  \path[draw,fill=markTint,line width=.7pt]
+    (325,758) .. controls (324,813) and (375,835) .. (402,794) -- cycle
+    (663,835) .. controls (667,888) and (747,891) .. (750,840) -- cycle
+    (951,784) .. controls (987,829) and (1038,790) .. (1032,745) -- cycle;
+  % 下壳
+  \path[draw,fill=markTint]
+    (220,630) .. controls (221,796) and (427,861) .. (692,855)
+    .. controls (985,852) and (1159,671) .. (1282,502)
+    -- (1067,420) -- (398,396) -- cycle;
+  % 一体式上壳与后翘尾部
+  \path[draw,fill=markPaper]
+    (220,630) .. controls (215,527) and (351,320) .. (505,234)
+    .. controls (684,132) and (880,153) .. (1004,291)
+    .. controls (1091,389) and (1152,368) .. (1221,293)
+    .. controls (1287,220) and (1354,284) .. (1331,378)
+    .. controls (1304,512) and (1179,673) .. (905,729)
+    .. controls (633,783) and (252,706) .. (220,630) -- cycle;
+  % 电子纸屏与细长打印口
+  \path[draw,fill=markTint,line width=.64pt]
+    (403,353) .. controls (413,339) and (424,336) .. (444,340)
+    -- (649,375) .. controls (666,378) and (671,388) .. (660,403)
+    -- (551,586) .. controls (544,599) and (532,601) .. (518,598)
+    -- (307,554) .. controls (290,550) and (289,540) .. (299,525) -- cycle;
+  \draw[line width=1.32pt] (314,661) .. controls (367,676) and (434,689) .. (491,699);
+  % 与顶面相切的三对感应弧线
+  \begin{scope}[shift={(678,249)},rotate=10,line width=.46pt]
+    \foreach \rx/\ry in {41/20,71/35,101/50}{
+      \draw ({\rx*cos(145)},{\ry*sin(145)}) arc[start angle=145,end angle=235,x radius=\rx,y radius=\ry];
+      \draw ({\rx*cos(-35)},{\ry*sin(-35)}) arc[start angle=-35,end angle=55,x radius=\rx,y radius=\ry];
+    }
+  \end{scope}
+  % 榫孔、木柄与槌头
+  \path[draw,fill=markTint,line width=.67pt] (904,444) ellipse [x radius=39,y radius=57];
+  \path[draw,fill=markPaper,line width=.76pt]
+    (894,410) .. controls (876,410) and (876,460) .. (899,474)
+    -- (1035,505)--(1056,443)--cycle;
+  \path[draw,fill=markPaper] (1072,494) circle[radius=119];
+\end{tikzpicture}}

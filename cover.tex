@@ -1,0 +1,83 @@
+% 商业计划书封面。项目名称、项目组名称和日期引用 main.tex 的设置。
+\pagenumbering{alph}
+\thispagestyle{empty}
+\pdfbookmark[0]{封面}{cover}
+\begingroup
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\newcount\membernumber
+\membernumber=0
+\newcommand{\Member}[2]{%
+  \advance\membernumber by 1
+  \expandafter\def\csname membername\the\membernumber\endcsname{#1}%
+  \expandafter\def\csname memberid\the\membernumber\endcsname{#2}}
+
+% 在这里依次填写 \Member{姓名}{学号}，学号按文本原样显示。
+\Member{}{} % 01
+\Member{}{} % 02
+\Member{}{} % 03
+\Member{}{} % 04
+\Member{}{} % 05
+\Member{}{} % 06
+\Member{}{} % 07
+\Member{}{} % 08
+\Member{}{} % 09
+\Member{}{} % 10
+
+\newcommand{\CoverColor}[1]{\ifdefstring{\PlanStyle}{Y}{\color{#1}}{}}
+\ifdefstring{\PlanStyle}{Y}{%
+  \colorlet{markInk}{accent}\colorlet{markTint}{pale}\colorlet{markPaper}{papercolor}%
+}{%
+  \colorlet{markInk}{black!85}\colorlet{markTint}{black!6}\colorlet{markPaper}{white}%
+}
+\newcommand{\CoverRule}{\vbox{\hrule width 59mm height 1.1pt\vspace{1mm}\hrule width 59mm height .35pt}}
+\newcommand{\FitText}[2]{%
+  \begingroup\setbox0=\hbox{#2}%
+  \ifdim\wd0>#1\resizebox{#1}{!}{\box0}\else\box0\fi\endgroup}
+\newcommand{\NameEntry}[1]{\FitText{28mm}{\csname membername#1\endcsname}}
+\newcommand{\IdEntry}[1]{\FitText{32mm}{\csname memberid#1\endcsname}}
+\newcommand{\MemberPair}[2]{%
+  {\CoverColor{secondary}#1}&\NameEntry{#1}&\IdEntry{#1}&%
+  {\CoverColor{secondary}#2}&\NameEntry{#2}&\IdEntry{#2}\\}
+\newcommand{\Roster}{%
+  \begingroup
+  \setlength{\tabcolsep}{0pt}
+  \setlength{\arrayrulewidth}{.45pt}
+  \ifdefstring{\PlanStyle}{Y}{\arrayrulecolor{secondary!72!papercolor}}{}
+  \newcommand{\TallRow}{\rule[-5mm]{0pt}{13mm}}
+  \ifdefstring{\PlanStyle}{Y}{\def\RosterShade{\rowcolor{pale}}}{\def\RosterShade{}}
+  \newcommand{\RosterHeader}{\makebox[12mm][c]{\bfseries 序号}&%
+    \makebox[31mm][c]{\bfseries 组员姓名}&\makebox[35mm][c]{\bfseries 学号}}
+  \begin{tabular}{|*{2}{>{\TallRow}c|c|c|}}
+  \hline
+  \RosterShade
+  \RosterHeader&\RosterHeader\\
+  \hline
+  \MemberPair{1}{6}\hline
+  \MemberPair{2}{7}\hline
+  \MemberPair{3}{8}\hline
+  \MemberPair{4}{9}\hline
+  \MemberPair{5}{10}\hline
+  \end{tabular}%
+  \endgroup}
+\centering
+\begin{minipage}{157mm}
+{\CoverColor{accent}\fontsize{11}{14}\selectfont
+ \MakeUppercase{\EnglishName}\hfill BUSINESS PLAN\par}
+\vspace{2mm}
+{\CoverColor{ruleink}\nointerlineskip
+ \hbox to \linewidth{\CoverRule\hfil\raisebox{.78mm}[0pt][0pt]{\MuyuMark}\hfil\CoverRule}}
+\end{minipage}\par
+\vspace{25mm}
+{\CoverColor{main}\fontsize{30}{38}\selectfont\bfseries\ProjectName\par}
+\vspace{6mm}
+{\sffamily\bfseries\fontsize{42}{51}\selectfont 商\hspace{.2em}业\hspace{.2em}计\hspace{.2em}划\hspace{.2em}书\par}
+\vspace{27mm}
+{\fontsize{12}{15}\selectfont\Roster\par}
+\vfill
+{\fontsize{15}{21}\selectfont\bfseries\TeamName\par}
+\vspace{4mm}
+{\fontsize{14}{19}\selectfont\PlanDate\par}
+\vspace*{9mm}
+\endgroup
+\clearpage
