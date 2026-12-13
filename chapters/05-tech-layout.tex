@@ -1,0 +1,29 @@
+% 第五章产品图、技术说明和运行截图。
+\providecolor{accent}{gray}{.16}
+\providecolor{secondary}{gray}{.27}
+\providecolor{pale}{gray}{.94}
+\providecolor{main}{gray}{.10}
+\providecolor{ruleink}{gray}{.55}
+\providecolor{papercolor}{gray}{1}
+\newcommand{\TechNote}[2]{\par\addvspace{5pt}\noindent
+  \begingroup\setlength{\fboxsep}{9pt}\colorbox{pale}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{main}\textcolor{accent}{\bfseries #1}\quad #2}}\endgroup\par\addvspace{5pt}}
+\newcommand{\TechPage}[1]{\clearpage\noindent
+ {\bfseries\large\color{main}#1\par}\vspace{2pt}}
+\newcommand{\PhotoLine}[2]{\par\addvspace{5pt}\noindent
+  \begin{minipage}{\linewidth}\centering#1\par\vspace{3pt}
+  {\small\color{secondary}#2\par}\end{minipage}\par\addvspace{5pt}}
+\newcommand{\SourceLine}[1]{\par\vfill\noindent{\color{ruleink!65!papercolor}\rule{\linewidth}{.35pt}}\par
+  \noindent{\footnotesize\color{secondary}#1\par}}
+\newcommand{\TechTitle}[1]{\par\addvspace{7pt}\noindent{\bfseries\color{main}#1\par}\nopagebreak}
+\newcommand{\TechPic}[2]{\includegraphics[width=#1\linewidth]{figures/product/#2.png}}
+\newcommand{\TechSep}{\par\addvspace{5pt}}
+\newcommand{\TechGap}{\clearpage}
+% App 证据图组三列等宽，序号对应随稿交付的原始截图。
+\newcommand{\AppView}[2]{%
+\begin{minipage}[t]{.307\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/product/app-#1.png}\par\vspace{4pt}%
+{\small\color{secondary}\textcolor{accent}{\bfseries #1}\enspace #2\par}%
+\end{minipage}}
+\newcommand{\AppViews}[6]{\par\addvspace{9pt}\noindent
+\AppView{#1}{#2}\hfill\AppView{#3}{#4}\hfill\AppView{#5}{#6}\par\addvspace{8pt}}
