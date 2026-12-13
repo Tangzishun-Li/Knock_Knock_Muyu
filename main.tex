@@ -1,16 +1,28 @@
 % !TeX program = xelatex
-% 《敲敲木鱼》商业计划书 | 推荐 XeLaTeX，兼容 pdfLaTeX
+% 《好运木鱼》商业计划书 | 推荐 XeLaTeX，兼容 pdfLaTeX
 \documentclass[a4paper,11pt]{article}
 % 默认 Y 朱印书笺（米黄版）。也可切换 A 标准分章、B 精简提纲、C 正文样稿。
 \providecommand{\PlanStyle}{Y}
 \input{layout}
 \usepackage{tikz}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \input{figures/muyu-mark}
 
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{array}
+
+% 定义表格列类型
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+
+
 % ===== 共用设置。仅需在这里改项目名、团队和日期 =====
-\newcommand{\ProjectName}{敲敲木鱼}
-\newcommand{\EnglishName}{Knock Knock Muyu}
-\newcommand{\TeamName}{\ProjectName{}项目组}
+\newcommand{\ProjectName}{好运木鱼}
+\newcommand{\EnglishName}{Good Luck Muyu}
+\newcommand{\TeamName}{第 8 组}
 \newcommand{\PlanDate}{2026 年 12 月}
 \newcommand{\Confidentiality}{} % 需要保密声明时，在大括号内填写获确认的声明。
 \Drafttrue % 填完后改为 \Draftfalse，隐藏所有未替换的示例和提示。
@@ -32,11 +44,9 @@
 \input{chapters/04-product-ops}
 \input{chapters/05-design}
 \input{chapters/06-model}
-\input{chapters/07-marketing}
-\input{chapters/08-delivery}
-\input{chapters/09-finance}
-\input{chapters/10-risks}
-\input{chapters/11-team}
-\input{chapters/12-appendix}
+\input{chapters/07-delivery}
+\input{chapters/08-finance}
+\input{chapters/09-team}
+\input{chapters/10-appendix}
 \ifPDFTeX\clearpage\end{CJK*}\fi
 \end{document}
