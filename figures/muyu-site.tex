@@ -1,0 +1,17 @@
+% 第 5.3 节与附录 B9 共用同一个入口。二维码和地址均可点击。
+\providecommand{\MuyuSiteURL}{https://litzfnos.site/muyu/}
+\providecommand{\MuyuSiteEntry}[3][28mm]{%
+  \par\addvspace{7pt}\noindent
+  \begin{minipage}{\linewidth}
+    {\color{ruleink!58!papercolor}\hrule height .45pt}\vspace{5pt}%
+    \noindent\begin{minipage}[c]{#1}
+      \href{\MuyuSiteURL}{\includegraphics[width=\linewidth]{figures/product/showcase-qr.png}}%
+    \end{minipage}\hfill
+    \begin{minipage}[c]{\dimexpr\linewidth-#1-6mm\relax}
+      \raggedright\setlength{\parskip}{2.5pt}%
+      {\bfseries\color{accent}#2}\par
+      {\small\color{secondary}#3\par}%
+      \href{\MuyuSiteURL}{\small\ttfamily\color{accent}\MuyuSiteURL}%
+    \end{minipage}\par\vspace{5pt}%
+    {\color{ruleink!58!papercolor}\hrule height .45pt}
+  \end{minipage}\par\addvspace{4pt}}
